@@ -1,28 +1,40 @@
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { AuthProvider } from '@/contexts/AuthContext';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import ProtectedRoute from '@/components/ProtectedRoute';
 import Home from '@/pages/Home';
-import Features from '@/pages/Features';
-import Screenshots from '@/pages/Screenshots';
-import HelpCenter from '@/pages/HelpCenter';
+import ComplaintForm from '@/pages/ComplaintForm';
+import Login from '@/pages/Login';
+import Dashboard from '@/pages/Dashboard';
 import ScrollToAnchor from '@/components/ScrollToAnchor';
-import DownloadSection from '@/components/DownloadSection';
-import StatsSection from '@/components/StatsSection';
 
 function App() {
   return (
-    <div className="min-h-screen bg-white flex flex-col">
-      <ScrollToAnchor />
-      <Navigation />
-      <main className="flex-grow">
-        <Home />
-        <StatsSection />
-        <Features />
-        <Screenshots />
-        <HelpCenter />
-        <DownloadSection />
-      </main>
-      <Footer />
-    </div>
+    <AuthProvider>
+      <Router>
+        <div className="min-h-screen bg-white flex flex-col">
+          <ScrollToAnchor />
+          <Navigation />
+          <main className="flex-grow">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/submit-complaint" element={<ComplaintForm />} />
+              <Route path="/login" element={<Login />} />
+              <Route 
+                path="/dashboard" 
+                element={
+                  <ProtectedRoute>
+                    <Dashboard />
+                  </ProtectedRoute>
+                } 
+              />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </Router>
+    </AuthProvider>
   );
 }
 

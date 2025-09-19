@@ -1,105 +1,170 @@
-# Website Template
-This project acts as the foundational template for an AI agent designed to function as an expert frontend developer. The agent's role is to transform the base template website into a fully production-ready website.
+# ConsumerGuard - Customer Protection Service
 
-## Tech Stack
-- **React** - UI library
-- **Vite** - Build tool
-- **Tailwind CSS** - Utility-first CSS framework
-- **Framer Motion** - Animation library
-- **pnpm** - Package manager
-- **React Router** - Routing library
+A professional customer protection service website that helps consumers resolve complaints against businesses. Built with React, Vite, and Vercel serverless functions.
 
-## Core Requirements
+## 🚀 Features
 
-### Tech Stack & Setup
-- React + Vite with JavaScript (no TypeScript)
-- Tailwind CSS for all styling (no external CSS, CSS modules, or inline styles unless absolutely necessary)
+- **Complaint Submission**: Multi-step form for detailed complaint submission
+- **Client Dashboard**: Secure area for clients to track complaint progress
+- **Authentication System**: User registration and login functionality
+- **Payment Processing**: Stripe integration for success-based fee collection
+- **Responsive Design**: Mobile-first design with Tailwind CSS
+- **Real-time Updates**: Dynamic status tracking for complaints
 
-### Folder Structure
+## 💰 Pricing Model
+
+- **Success-Based Fee**: 10% of amount recovered or $397 maximum, whichever is less
+- **No Win, No Fee**: Clients only pay when we successfully resolve their complaint
+- **Transparent Pricing**: Clear fee structure with no hidden costs
+
+## 🛠️ Tech Stack
+
+- **Frontend**: React 19, Vite, Tailwind CSS, Framer Motion
+- **Backend**: Vercel Serverless Functions (Node.js)
+- **Payment**: Stripe API integration
+- **Icons**: Lucide React
+- **Deployment**: Vercel
+
+## 📁 Project Structure
+
 ```
-src/
-  components/    # Reusable UI components
-  pages/         # Page-level components
-  utils/         # Utility functions
-  App.jsx        # Main application component
-  main.jsx       # Entry point
-public/          # Public assets
-```
-
-### Layout & Structure
-- Structure components to reflect high-level semantic sections of the page
-- Example structure:
-```jsx
-<Router>
-  <div className="min-h-screen bg-white">
-    <Navigation />
-    <main>
-      <Hero />
-      <Features />
-      <About />
-      <Services />
-      <Testimonials />
-    </main>
-    <Footer />
-  </div>
-</Router>
+├── api/                    # Vercel serverless functions
+│   ├── auth.js            # Authentication endpoints
+│   ├── complaints.js      # Complaint management
+│   └── payment.js         # Payment processing
+├── src/
+│   ├── components/        # Reusable React components
+│   ├── contexts/          # React contexts (Auth)
+│   ├── pages/             # Main application pages
+│   └── utils/             # Utility functions
+├── public/                # Static assets
+└── vercel.json           # Vercel configuration
 ```
 
-- Avoid dumping the entire layout into one file
-- Avoid creating excessively granular components
+## 🚀 Getting Started
 
-### Routing & Links
-- Implement all accessible routes from the original site
-- No empty or dead links — all navigation should lead to a functional page or section
-- Use react-router-dom for multi-page routing
-- Replicate smooth scrolling for anchor links if present
+### Prerequisites
 
-### Styling
-- Match the visual style of the source site as closely as possible using Tailwind classes
-- Ensure full responsiveness across breakpoints
-- Use Tailwind spacing scales and responsive utilities instead of arbitrary pixel values unless needed for precision
+- Node.js 18+ 
+- npm or pnpm
+- Stripe account (for payment processing)
 
-### Animations & Interactivity
-- Recreate animations and micro-interactions from the original site
-- Use Framer Motion or Tailwind transitions for performance-friendly effects
-- Avoid excessive animations or layout shifts that harm UX or accessibility
+### Installation
 
-### HTML Semantics & Accessibility
-- Use semantic HTML (header, nav, main, section, footer) instead of generic `<div>` containers
-- Add descriptive alt text for all images, aria-label for icons, and correct heading levels
-
-## Features
-- Modern React with hooks and functional components
-- Fast refresh with Vite
-- Responsive design capabilities with Tailwind
-- Smooth animations with Framer Motion
-- Import aliases configured (`@/` points to `src/`)
-- Optimized for performance
-
-## UI Component Libraries
-While the primary goal is to match the original site's design as closely as possible, the AI agent may consider using these component libraries for functionality:
-- **Magic UI** ([magicui.design](https://magicui.design/)) - 150+ free and open-source animated components built with React, Tailwind CSS, and Motion
-- **shadcn/ui** ([ui.shadcn.com](https://ui.shadcn.com/)) - A collection of beautifully designed, accessible components that can be copied and customized
-
-> **Important**: These libraries should be used primarily for functionality and interaction patterns. The visual styling must still adhere to the original website's design. Component styles should be customized to match the target site's look and feel.
-
-## Getting Started
+1. Clone the repository:
 ```bash
-# Install dependencies
-pnpm install
-# Start development server
-pnpm dev
-# Build for production
-pnpm build
-# Preview production build
-pnpm preview
+git clone <repository-url>
+cd mobile-landing-template-project
 ```
 
-## Import Aliases
-This project is configured with import aliases for cleaner imports:
-```javascript
-// Instead of this:
-import Component from '../../components/Component'
-// You can use:
-import Component from '@/components/Component'
+2. Install dependencies:
+```bash
+npm install
 ```
+
+3. Set up environment variables:
+```bash
+# Create .env.local file
+STRIPE_SECRET_KEY=your_stripe_secret_key
+STRIPE_PUBLISHABLE_KEY=your_stripe_publishable_key
+```
+
+4. Start the development server:
+```bash
+npm run dev
+```
+
+5. Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+## 📋 API Endpoints
+
+### Authentication (`/api/auth`)
+- `POST` - User login and registration
+- `GET` - Token verification
+
+### Complaints (`/api/complaints`)
+- `POST` - Submit new complaint
+- `GET` - Retrieve user complaints
+
+### Payment (`/api/payment`)
+- `POST` - Create payment intent/link
+- `GET` - Check payment status
+
+## 🎨 Key Components
+
+### Home Page
+- Hero section with clear value proposition
+- How it works explanation
+- Transparent pricing display
+- Success statistics
+
+### Complaint Form
+- Multi-step form with validation
+- Personal and business information collection
+- Detailed complaint description
+- Terms acceptance
+
+### Client Dashboard
+- Complaint status tracking
+- Payment management for resolved cases
+- User profile information
+- Quick actions and support
+
+### Payment System
+- Stripe-powered secure payments
+- Fee calculation (10% or $397 max)
+- Payment confirmation flow
+- Success/failure handling
+
+## 🔐 Security Features
+
+- Input validation and sanitization
+- CORS protection
+- Secure authentication tokens
+- Payment data encryption (via Stripe)
+
+## 📱 Responsive Design
+
+- Mobile-first approach
+- Tablet and desktop optimizations
+- Touch-friendly interfaces
+- Accessible navigation
+
+## 🚀 Deployment
+
+### Vercel Deployment
+
+1. Connect your GitHub repository to Vercel
+2. Configure environment variables in Vercel dashboard
+3. Deploy automatically on push to main branch
+
+### Environment Variables
+
+Required environment variables for production:
+- `STRIPE_SECRET_KEY`
+- `STRIPE_PUBLISHABLE_KEY`
+
+## 🧪 Testing
+
+The application includes demo functionality:
+- Mock authentication (any email/password works)
+- Sample complaint data
+- Simulated payment processing
+
+## 📞 Support
+
+For technical support or questions:
+- Email: support@consumerguard.com
+- Phone: (555) 123-4567
+
+## 📄 License
+
+This project is proprietary software. All rights reserved.
+
+## 🤝 Contributing
+
+This is a private project. For collaboration inquiries, please contact the development team.
+
+---
+
+**Built with ❤️ for consumer protection**
